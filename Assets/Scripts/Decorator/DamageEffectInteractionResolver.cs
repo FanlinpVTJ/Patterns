@@ -1,26 +1,67 @@
 public static class DamageEffectInteractionResolver
 {
+    private static readonly DamageEffectInteractionRule[] Rules =
+    {
+        new DamageEffectInteractionRule(
+            new[] { DamageEffectType.Burning, DamageEffectType.Chilled },
+            DamageEffectInteractionActionType.RemoveRequiredEffects),
+
+        new DamageEffectInteractionRule(
+            new[] { DamageEffectType.Burning, DamageEffectType.Poisoned },
+            DamageEffectInteractionActionType.MultiplyTargetTickDamage,
+            targetEffect: DamageEffectType.Burning,
+            multiplier: 1.5f)
+    };
+
     public static DamageInfo Resolve(DamageInfo info)
     {
         DamageInfo resolved = info;
 
-        if (resolved.HasEffect(DamageEffectType.Burning) && resolved.HasEffect(DamageEffectType.Chilled))
+        foreach (DamageEffectInteractionRule rule in Rules)
         {
-            resolved = resolved.RemoveEffect(DamageEffectType.Burning);
-            resolved = resolved.RemoveEffect(DamageEffectType.Chilled);
-        }
+            if (!IsRuleApplicable(resolved, rule))
+            {
+                continue;
+            }
 
-        if (resolved.HasEffect(DamageEffectType.Burning) && resolved.HasEffect(DamageEffectType.Poisoned))
-        {
-            DamageEffect burning = resolved.GetEffect(DamageEffectType.Burning);
-            resolved = resolved.RemoveEffect(DamageEffectType.Burning);
-            resolved = resolved.AddOrUpdateEffect(
-                DamageEffectType.Burning,
-                burning.DamagePerTick * 1.5f,
-                burning.Duration,
-                burning.TickInterval);
+            resolved = ApplyRule(resolved, rule);
         }
 
         return resolved;
+    }
+
+    private static bool IsRuleApplicable(DamageInfo info, DamageEffectInteractionRule rule)
+    {
+        foreach (DamageEffectType effectType in rule.RequiredEffects)
+        {
+            if (!info.HasEffect(effectType))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static DamageInfo ApplyRule(DamageInfo info, DamageEffectInteractionRule rule)
+    {
+        return rule.ActionType switch
+        {
+            DamageEffectInteractionActionType.RemoveRequiredEffects => RemoveRequiredEffects(info, rule),
+            DamageEffectInteractionActionType.MultiplyTargetTickDamage => info.MultiplyEffectTickDamage(rule.TargetEffect, rule.Multiplier),
+            _ => info
+        };
+    }
+
+    private static DamageInfo RemoveRequiredEffects(DamageInfo info, DamageEffectInteractionRule rule)
+    {
+        DamageInfo result = info;
+
+        foreach (DamageEffectType effectType in rule.RequiredEffects)
+        {
+            result = result.RemoveEffect(effectType);
+        }
+
+        return result;
     }
 }

@@ -84,4 +84,19 @@ public sealed class DamageInfo
     {
         return _effects[type];
     }
+
+    public DamageInfo MultiplyEffectTickDamage(DamageEffectType type, float multiplier)
+    {
+        if (!_effects.TryGetValue(type, out DamageEffect effect))
+        {
+            return this;
+        }
+
+        Dictionary<DamageEffectType, DamageEffect> nextEffects = new Dictionary<DamageEffectType, DamageEffect>(_effects)
+        {
+            [type] = new DamageEffect(type, effect.DamagePerTick * multiplier, effect.Duration, effect.TickInterval)
+        };
+
+        return new DamageInfo(DirectDamage, AreaDamage, AreaRadius, nextEffects);
+    }
 }
