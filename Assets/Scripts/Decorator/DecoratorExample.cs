@@ -2,38 +2,48 @@ using UnityEngine;
 
 public class DecoratorExample : MonoBehaviour
 {
-    [SerializeField] private string message = "Decorator pattern in action";
-    private NotifierChainManager _chainManager;
+    [SerializeField] private float baseDamage = 40f;
+    private DamageChainManager _chainManager;
 
     private void Start()
     {
-        _chainManager = new NotifierChainManager();
+        _chainManager = new DamageChainManager();
 
-        Send("Initial");
+        PrintDamage("Initial");
 
-        _chainManager.SetEnabled(NotifierChannel.Sms, true);
-        Send("SMS enabled");
+        _chainManager.SetEnabled(DamageModifierType.CriticalHit, true);
+        PrintDamage("Critical enabled");
 
-        _chainManager.SetEnabled(NotifierChannel.Slack, true);
-        Send("Slack enabled");
+        _chainManager.SetEnabled(DamageModifierType.Fire, true);
+        PrintDamage("Fire enabled");
 
-        _chainManager.SetEnabled(NotifierChannel.Sms, false);
-        Send("SMS disabled");
+        _chainManager.SetEnabled(DamageModifierType.Rage, true);
+        PrintDamage("Rage enabled");
+
+        _chainManager.SetEnabled(DamageModifierType.Poison, true);
+        PrintDamage("Poison enabled");
+
+        _chainManager.SetEnabled(DamageModifierType.Vulnerability, true);
+        PrintDamage("Vulnerability enabled");
+
+        _chainManager.SetEnabled(DamageModifierType.CriticalHit, false);
+        PrintDamage("Critical disabled");
 
         if (_chainManager.Undo())
         {
-            Send("Undo");
+            PrintDamage("Undo");
         }
 
         if (_chainManager.Redo())
         {
-            Send("Redo");
+            PrintDamage("Redo");
         }
     }
 
-    private void Send(string stage)
+    private void PrintDamage(string stage)
     {
-        INotifier notifier = _chainManager.BuildNotifier();
-        notifier.Send($"{message} | Stage: {stage}");
+        IDamageSource damageSource = _chainManager.BuildDamageSource(baseDamage);
+        float totalDamage = damageSource.GetDamage();
+        Debug.Log($"Stage: {stage} | Base: {baseDamage:F1} | Total: {totalDamage:F1}");
     }
 }
