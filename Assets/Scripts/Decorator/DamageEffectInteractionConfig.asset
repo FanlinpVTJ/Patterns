@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0329d5f0671d6614bba351db064c45b4, type: 3}
+  m_Name: DamageEffectInteractionConfig
+  m_EditorClassIdentifier: 
+  rules:
+  - requiredEffects: 0000000001000000
+    actionType: 0
+    targetEffect: 0
+    multiplier: 0
+  - requiredEffects: 0000000001000000
+    actionType: 0
+    targetEffect: 1
+    multiplier: 0
+  - requiredEffects: 0000000002000000
+    actionType: 0
+    targetEffect: 2
+    multiplier: 0
+  - requiredEffects: 0000000002000000
+    actionType: 1
+    targetEffect: 0
+    multiplier: 2
+  - requiredEffects: 0000000002000000
+    actionType: 1
+    targetEffect: 0
+    multiplier: 2

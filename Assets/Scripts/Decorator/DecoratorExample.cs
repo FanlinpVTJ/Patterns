@@ -4,6 +4,7 @@ using System.Linq;
 public class DecoratorExample : MonoBehaviour
 {
     [SerializeField] private float baseDamage = 40f;
+    [SerializeField] private DamageEffectInteractionConfig interactionConfig;
     private DamageChainManager _chainManager;
 
     private void Start()
@@ -53,7 +54,7 @@ public class DecoratorExample : MonoBehaviour
     private void PrintDamage(string stage)
     {
         IDamageSource damageSource = _chainManager.BuildDamageSource(baseDamage);
-        DamageInfo info = DamageEffectInteractionResolver.Resolve(damageSource.GetDamageInfo());
+        DamageInfo info = DamageEffectInteractionResolver.Resolve(damageSource.GetDamageInfo(), interactionConfig);
         string effects = info.Effects.Count == 0
             ? "none"
             : string.Join(

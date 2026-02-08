@@ -1,6 +1,6 @@
 public static class DamageEffectInteractionResolver
 {
-    private static readonly DamageEffectInteractionRule[] Rules =
+    private static readonly DamageEffectInteractionRule[] DefaultRules =
     {
         new DamageEffectInteractionRule(
             new[] { DamageEffectType.Burning, DamageEffectType.Chilled },
@@ -13,11 +13,12 @@ public static class DamageEffectInteractionResolver
             multiplier: 1.5f)
     };
 
-    public static DamageInfo Resolve(DamageInfo info)
+    public static DamageInfo Resolve(DamageInfo info, DamageEffectInteractionConfig config = null)
     {
         DamageInfo resolved = info;
+        DamageEffectInteractionRule[] rules = GetRules(config);
 
-        foreach (DamageEffectInteractionRule rule in Rules)
+        foreach (DamageEffectInteractionRule rule in rules)
         {
             if (!IsRuleApplicable(resolved, rule))
             {
@@ -28,6 +29,16 @@ public static class DamageEffectInteractionResolver
         }
 
         return resolved;
+    }
+
+    private static DamageEffectInteractionRule[] GetRules(DamageEffectInteractionConfig config)
+    {
+        if (config == null || config.Rules == null || config.Rules.Length == 0)
+        {
+            return DefaultRules;
+        }
+
+        return config.Rules;
     }
 
     private static bool IsRuleApplicable(DamageInfo info, DamageEffectInteractionRule rule)

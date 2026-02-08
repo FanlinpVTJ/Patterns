@@ -1,9 +1,17 @@
+using UnityEngine;
+
+[System.Serializable]
 public sealed class DamageEffectInteractionRule
 {
-    public DamageEffectType[] RequiredEffects { get; }
-    public DamageEffectInteractionActionType ActionType { get; }
-    public DamageEffectType TargetEffect { get; }
-    public float Multiplier { get; }
+    [SerializeField] private DamageEffectType[] requiredEffects;
+    [SerializeField] private DamageEffectInteractionActionType actionType;
+    [SerializeField] private DamageEffectType targetEffect = DamageEffectType.Burning;
+    [SerializeField] private float multiplier = 1f;
+
+    public DamageEffectType[] RequiredEffects => requiredEffects;
+    public DamageEffectInteractionActionType ActionType => actionType;
+    public DamageEffectType TargetEffect => targetEffect;
+    public float Multiplier => multiplier;
 
     public DamageEffectInteractionRule(
         DamageEffectType[] requiredEffects,
@@ -11,9 +19,9 @@ public sealed class DamageEffectInteractionRule
         DamageEffectType targetEffect = DamageEffectType.Burning,
         float multiplier = 1f)
     {
-        RequiredEffects = requiredEffects;
-        ActionType = actionType;
-        TargetEffect = targetEffect;
-        Multiplier = multiplier;
+        this.requiredEffects = requiredEffects;
+        this.actionType = actionType;
+        this.targetEffect = targetEffect;
+        this.multiplier = multiplier;
     }
 }
