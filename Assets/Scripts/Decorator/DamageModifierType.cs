@@ -4,5 +4,7 @@ public enum DamageModifierType
     Fire,
     Rage,
     Poison,
-    Vulnerability
+    Vulnerability,
+    Area,
+    Periodic
 }

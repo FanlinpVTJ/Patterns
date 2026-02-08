@@ -7,8 +7,8 @@ public abstract class DamageDecorator : IDamageSource
         WrappedDamageSource = wrappedDamageSource;
     }
 
-    public virtual float GetDamage()
+    public virtual DamageInfo GetDamageInfo()
     {
-        return WrappedDamageSource.GetDamage();
+        return WrappedDamageSource.GetDamageInfo();
     }
 }

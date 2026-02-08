@@ -7,8 +7,8 @@ public sealed class BasicDamageSource : IDamageSource
         _baseDamage = baseDamage;
     }
 
-    public float GetDamage()
+    public DamageInfo GetDamageInfo()
     {
-        return _baseDamage;
+        return new DamageInfo(_baseDamage);
     }
 }

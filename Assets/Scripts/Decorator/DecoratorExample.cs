@@ -26,6 +26,12 @@ public class DecoratorExample : MonoBehaviour
         _chainManager.SetEnabled(DamageModifierType.Vulnerability, true);
         PrintDamage("Vulnerability enabled");
 
+        _chainManager.SetEnabled(DamageModifierType.Area, true);
+        PrintDamage("Area enabled");
+
+        _chainManager.SetEnabled(DamageModifierType.Periodic, true);
+        PrintDamage("Periodic enabled");
+
         _chainManager.SetEnabled(DamageModifierType.CriticalHit, false);
         PrintDamage("Critical disabled");
 
@@ -43,7 +49,10 @@ public class DecoratorExample : MonoBehaviour
     private void PrintDamage(string stage)
     {
         IDamageSource damageSource = _chainManager.BuildDamageSource(baseDamage);
-        float totalDamage = damageSource.GetDamage();
-        Debug.Log($"Stage: {stage} | Base: {baseDamage:F1} | Total: {totalDamage:F1}");
+        DamageInfo info = damageSource.GetDamageInfo();
+        Debug.Log(
+            $"Stage: {stage} | Base: {baseDamage:F1} | Direct: {info.DirectDamage:F1} | " +
+            $"Area: {info.AreaDamage:F1} | Radius: {info.AreaRadius:F1}m | " +
+            $"DoT: {info.DamagePerTick:F1}/tick for {info.DotDuration:F1}s every {info.DotTickInterval:F1}s");
     }
 }

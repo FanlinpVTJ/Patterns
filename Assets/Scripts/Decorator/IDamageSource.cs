@@ -1,4 +1,4 @@
 public interface IDamageSource
 {
-    float GetDamage();
+    DamageInfo GetDamageInfo();
 }

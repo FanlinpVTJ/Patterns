@@ -8,8 +8,8 @@ public sealed class CriticalHitDamageDecorator : DamageDecorator
         _multiplier = multiplier;
     }
 
-    public override float GetDamage()
+    public override DamageInfo GetDamageInfo()
     {
-        return base.GetDamage() * _multiplier;
+        return base.GetDamageInfo().ScaleDirect(_multiplier);
     }
 }

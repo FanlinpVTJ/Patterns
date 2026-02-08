@@ -8,8 +8,8 @@ public sealed class PoisonDamageDecorator : DamageDecorator
         _bonusDamage = bonusDamage;
     }
 
-    public override float GetDamage()
+    public override DamageInfo GetDamageInfo()
     {
-        return base.GetDamage() + _bonusDamage;
+        return base.GetDamageInfo().AddDirect(_bonusDamage);
     }
 }

@@ -8,7 +8,9 @@ public sealed class DamageChainManager
         DamageModifierType.Rage,
         DamageModifierType.Fire,
         DamageModifierType.Poison,
-        DamageModifierType.Vulnerability
+        DamageModifierType.Vulnerability,
+        DamageModifierType.Area,
+        DamageModifierType.Periodic
     };
 
     private readonly Dictionary<DamageModifierType, bool> _enabledModifiers = new();
@@ -112,6 +114,8 @@ public sealed class DamageChainManager
             DamageModifierType.Fire => new FireDamageDecorator(damageSource),
             DamageModifierType.Poison => new PoisonDamageDecorator(damageSource),
             DamageModifierType.Vulnerability => new VulnerabilityDamageDecorator(damageSource),
+            DamageModifierType.Area => new AreaDamageDecorator(damageSource),
+            DamageModifierType.Periodic => new PeriodicDamageDecorator(damageSource),
             _ => damageSource
         };
     }
