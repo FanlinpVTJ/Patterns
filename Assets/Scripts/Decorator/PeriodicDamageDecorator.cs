@@ -18,6 +18,10 @@ public sealed class PeriodicDamageDecorator : DamageDecorator
 
     public override DamageInfo GetDamageInfo()
     {
-        return base.GetDamageInfo().AddPeriodic(_damagePerTick, _duration, _tickInterval);
+        return base.GetDamageInfo().AddOrUpdateEffect(
+            DamageEffectType.Bleeding,
+            _damagePerTick,
+            _duration,
+            _tickInterval);
     }
 }

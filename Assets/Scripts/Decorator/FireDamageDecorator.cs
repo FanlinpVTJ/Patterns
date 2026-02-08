@@ -10,6 +10,8 @@ public sealed class FireDamageDecorator : DamageDecorator
 
     public override DamageInfo GetDamageInfo()
     {
-        return base.GetDamageInfo().AddDirect(_bonusDamage);
+        return base.GetDamageInfo()
+            .AddDirect(_bonusDamage)
+            .AddOrUpdateEffect(DamageEffectType.Burning, 5f, 4f, 1f);
     }
 }

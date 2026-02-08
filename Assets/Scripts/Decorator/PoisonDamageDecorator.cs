@@ -10,6 +10,8 @@ public sealed class PoisonDamageDecorator : DamageDecorator
 
     public override DamageInfo GetDamageInfo()
     {
-        return base.GetDamageInfo().AddDirect(_bonusDamage);
+        return base.GetDamageInfo()
+            .AddDirect(_bonusDamage)
+            .AddOrUpdateEffect(DamageEffectType.Poisoned, 3f, 6f, 1f);
     }
 }

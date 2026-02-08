@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Linq;
 
 public class DecoratorExample : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class DecoratorExample : MonoBehaviour
 
         _chainManager.SetEnabled(DamageModifierType.Fire, true);
         PrintDamage("Fire enabled");
+
+        _chainManager.SetEnabled(DamageModifierType.Ice, true);
+        PrintDamage("Ice enabled (burning should be neutralized)");
 
         _chainManager.SetEnabled(DamageModifierType.Rage, true);
         PrintDamage("Rage enabled");
@@ -49,10 +53,17 @@ public class DecoratorExample : MonoBehaviour
     private void PrintDamage(string stage)
     {
         IDamageSource damageSource = _chainManager.BuildDamageSource(baseDamage);
-        DamageInfo info = damageSource.GetDamageInfo();
+        DamageInfo info = DamageEffectInteractionResolver.Resolve(damageSource.GetDamageInfo());
+        string effects = info.Effects.Count == 0
+            ? "none"
+            : string.Join(
+                ", ",
+                info.Effects.Select(effect =>
+                    $"{effect.Type}({effect.DamagePerTick:F1}/t, {effect.Duration:F1}s, {effect.TickInterval:F1}s)"));
+
         Debug.Log(
             $"Stage: {stage} | Base: {baseDamage:F1} | Direct: {info.DirectDamage:F1} | " +
             $"Area: {info.AreaDamage:F1} | Radius: {info.AreaRadius:F1}m | " +
-            $"DoT: {info.DamagePerTick:F1}/tick for {info.DotDuration:F1}s every {info.DotTickInterval:F1}s");
+            $"Effects: {effects}");
     }
 }
